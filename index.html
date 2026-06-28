@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tổng hợp Công cụ Tính toán</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body {
+            background-color: #eaf2f6; 
+            padding: 40px 0;
+            font-family: Arial, sans-serif;
+        }
+        .main-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: none;
+            height: 100%;
+        }
+        .card-header-custom {
+            color: #495057;
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 15px;
+            font-weight: 600;
+        }
+        .result-box {
+            background-color: #d1e7dd; 
+            border: 1px solid #badbcc;
+            color: #0f5132;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        .btn-custom {
+            background-color: #4f6bed;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 24px;
+            color: white;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .btn-custom:hover {
+            background-color: #3f58cc;
+            color: white;
+        }
+        .fw-bold-custom {
+            font-weight: 700;
+            color: #1a4f32;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2 class="text-center mb-5 text-secondary fw-bold">🚀 TỔNG HỢP CÔNG CỤ TÍNH TOÁN</h2>
+
+    <div class="row g-4">
+        
+        <div class="col-md-6 col-lg-4">
+            <div class="card main-card p-4">
+                <div class="card-header-custom d-flex align-items-center">
+                    <span class="me-2">💰</span> Tính tiền lương
+                </div>
+                <div class="mb-3">
+                    <input id="luong" type="number" class="form-control mb-3 bg-light" placeholder="Nhập lương một ngày">
+                    <input id="ngay" type="number" class="form-control bg-light" placeholder="Số ngày làm">
+                </div>
+                <button onclick="tinhLuong()" class="btn btn-custom w-100">Tính lương</button>
+                <div id="ketquaLuong" class="result-box" style="display: none;">
+                    👉 Kết quả ở đây
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card main-card p-4">
+                <div class="card-header-custom d-flex align-items-center">
+                    <span class="me-2">📊</span> Giá trị trung bình
+                </div>
+                <div class="row g-2 mb-3">
+                    <div class="col-4"><input type="number" class="form-control num-input-tb bg-light" placeholder="Số 1"></div>
+                    <div class="col-4"><input type="number" class="form-control num-input-tb bg-light" placeholder="Số 2"></div>
+                    <div class="col-4"><input type="number" class="form-control num-input-tb bg-light" placeholder="Số 3"></div>
+                    <div class="col-6"><input type="number" class="form-control num-input-tb bg-light" placeholder="Số 4"></div>
+                    <div class="col-6"><input type="number" class="form-control num-input-tb bg-light" placeholder="Số 5"></div>
+                </div>
+                <button onclick="tinhTrungBinh()" class="btn btn-custom w-100">Tính trung bình</button>
+                <div class="result-box" id="resultBoxTB">
+                    👉 Vui lòng nhập số...
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card main-card p-4">
+                <div class="card-header-custom d-flex align-items-center">
+                    <span class="me-2">🔄</span> Quy đổi tiền
+                </div>
+                <div class="mb-3">
+                    <input type="number" id="usdInput" class="form-control bg-light" value="4" placeholder="Nhập số USD">
+                </div>
+                <button id="btnConvertTien" class="btn btn-custom w-100">Quy đổi USD sang VNĐ</button>
+                <div id="resultBoxTien" class="result-box" style="display: none;">
+                    👉 <span id="vndOutput" class="fw-bold-custom"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-6">
+            <div class="card main-card p-4">
+                <div class="card-header-custom d-flex align-items-center">
+                    <span class="me-2">📏</span> Hình chữ nhật (Diện tích & Chu vi)
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-sm-6">
+                        <label class="form-label text-secondary small">Chiều dài</label>
+                        <input type="number" id="chieuDai" class="form-control bg-light" value="5515421" placeholder="Nhập chiều dài">
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="form-label text-secondary small">Chiều rộng</label>
+                        <input type="number" id="chieuRong" class="form-control bg-light" value="123125125" placeholder="Nhập chiều rộng">
+                    </div>
+                </div>
+                <button onclick="tinhToanHCN()" class="btn btn-custom w-100">Tính toán</button>
+                <div class="result-box" id="ketQuaHCN" style="display: none;">
+                    👉 Diện tích: <span id="dienTich" class="fw-bold-custom"></span><br>
+                    👉 Chu vi: <span id="chuVi" class="fw-bold-custom"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-6">
+            <div class="card main-card p-4">
+                <div class="card-header-custom d-flex align-items-center">
+                    <span class="me-2">🧮</span> Tính tổng 2 ký số
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-secondary small">Nhập số nguyên</label>
+                    <input type="number" id="soNhap" class="form-control bg-light" value="100" placeholder="Nhập số">
+                </div>
+                <button onclick="tinhTongKySo()" class="btn btn-custom w-100">Tính tổng</button>
+                <div class="result-box" id="ketQuaTongBox" style="display: none;">
+                    👉 Kết quả: <span id="ketQuaTong" class="fw-bold-custom"></span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // 1. Hàm tính lương
+    function tinhLuong() {
+        let luong = Number(document.getElementById("luong").value);
+        let ngay = Number(document.getElementById("ngay").value);
+        let tong = luong * ngay;
+
+        let box = document.getElementById("ketquaLuong");
+        box.style.display = "block";
+        box.innerHTML = "👉 Tổng lương: <strong>" + tong.toLocaleString('vi-VN') + " VNĐ</strong>";
+    }
+
+    // 2. Hàm tính giá trị trung bình
+    function tinhTrungBinh() {
+        const inputs = document.querySelectorAll('.num-input-tb');
+        let sum = 0;
+        let count = 0;
+
+        inputs.forEach(input => {
+            if (input.value !== '') {
+                sum += parseFloat(input.value);
+                count++;
+            }
+        });
+
+        const resultBox = document.getElementById('resultBoxTB');
+        if (count > 0) {
+            const average = sum / count;
+            resultBox.innerHTML = `👉 Giá trị trung bình là: <strong class="text-danger">${average}</strong>`;
+        } else {
+            resultBox.innerHTML = `👉 <span class="text-danger">Vui lòng nhập ít nhất 1 số để tính.</span>`;
+        }
+    }
+
+    // 3. Hàm quy đổi tiền tệ
+    document.getElementById('btnConvertTien').addEventListener('click', function() {
+        let usdAmount = parseFloat(document.getElementById('usdInput').value);
+        const exchangeRate = 23500;
+        
+        if (!isNaN(usdAmount) && usdAmount > 0) {
+            let vndResult = usdAmount * exchangeRate;
+            let formattedVND = new Intl.NumberFormat('vn-VN').format(vndResult) + ' VNĐ';
+            
+            document.getElementById('vndOutput').innerText = formattedVND;
+            document.getElementById('resultBoxTien').style.display = 'block';
+        } else {
+            alert("Vui lòng nhập số tiền USD hợp lệ!");
+            document.getElementById('resultBoxTien').style.display = 'none';
+        }
+    });
+
+    // 4. Hàm tính Hình chữ nhật (HCN)
+    function tinhToanHCN() {
+        let strDai = document.getElementById('chieuDai').value;
+        let strRong = document.getElementById('chieuRong').value;
+
+        if (strDai === "" || strRong === "") {
+            alert("Vui lòng nhập đầy đủ chiều dài và chiều rộng!");
+            return;
+        }
+
+        try {
+            let d = BigInt(strDai);
+            let r = BigInt(strRong);
+
+            if (d < 0n || r < 0n) {
+                alert("Vui lòng nhập số dương!");
+                return;
+            }
+
+            let dienTich = d * r;
+            let chuVi = (d + r) * 2n;
+
+            document.getElementById('dienTich').innerText = dienTich.toString();
+            document.getElementById('chuVi').innerText = chuVi.toString();
+            document.getElementById('ketQuaHCN').style.display = 'block';
+
+        } catch (error) {
+            alert("Vui lòng nhập số hợp lệ!");
+        }
+    }
+
+    // 5. Hàm tính tổng ký số
+    function tinhTongKySo() {
+        let so = parseInt(document.getElementById('soNhap').value);
+
+        if (isNaN(so)) {
+            alert("Vui lòng nhập một số hợp lệ!");
+            return;
+        }
+
+        let hangDonVi = so % 10;
+        let phanConLai = Math.floor(Math.abs(so) / 10); 
+        
+        if (so < 0) {
+            phanConLai = -phanConLai;
+        }
+
+        let tong = phanConLai + hangDonVi;
+
+        document.getElementById('ketQuaTong').innerText = tong;
+        document.getElementById('ketQuaTongBox').style.display = 'block';
+    }
+
+    // === TỰ ĐỘNG CHẠY KHI TẢI TRANG ===
+    window.addEventListener('DOMContentLoaded', (event) => {
+        // Tự động click quy đổi tiền
+        document.getElementById('btnConvertTien').click();
+        
+        // Tự động tính Hình chữ nhật
+        tinhToanHCN();
+        
+        // Tự động tính tổng ký số
+        tinhTongKySo();
+    });
+</script>
+
+</body>
+</html>
